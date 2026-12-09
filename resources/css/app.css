@@ -1,0 +1,132 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/figtree';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme static {
+    --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
+
+    --color-forest: #173f35;
+    --color-forest-deep: #0f2b24;
+    --color-forest-soft: #e4ece7;
+    --color-gold: #d6a84b;
+    --color-gold-soft: #f7ebcf;
+    --color-gold-ink: #7e5a12;
+    --color-ivory: #f5f3ea;
+    --color-ink: #1b231f;
+    --color-muted: #5f6862;
+    --color-line: #e2ddcf;
+    --color-danger: #9b2c2c;
+    --color-danger-soft: #f6e3e0;
+    --color-warn: #8a5a00;
+    --color-warn-soft: #fbefd5;
+
+    --shadow-card: 0 1px 2px rgb(23 63 53 / 0.06);
+}
+
+@utility num {
+    font-variant-numeric: tabular-nums;
+}
+
+@layer base {
+    html {
+        font-size: 15px;
+    }
+
+    body {
+        @apply bg-ivory text-ink font-sans;
+        line-height: 1.55;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-gold);
+        outline-offset: 2px;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}
+
+/* Type scale helpers */
+@utility text-page-title {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 650;
+    line-height: 1.15;
+}
+
+@utility text-section-title {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+@utility text-kpi {
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 650;
+    line-height: 1.1;
+}
+
+@utility text-pos-total {
+    font-family: var(--font-display);
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+@utility text-label {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Thermal receipt: 80 mm paper, ~72 mm printable. Used with <x-layouts.print paper="80mm">. */
+.receipt-80mm {
+    width: 100%;
+    max-width: 72mm;
+    margin-inline: auto;
+    font-size: 12px;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+    color: #000;
+}
+
+.receipt-80mm hr {
+    border: 0;
+    border-top: 1px dashed #000;
+    margin: 6px 0;
+}
+
+@media print {
+    @page {
+        size: A4;
+        margin: 14mm;
+    }
+
+    [data-print-hide] {
+        display: none !important;
+    }
+
+    html,
+    body {
+        background: #fff !important;
+        color: #000;
+    }
+}
